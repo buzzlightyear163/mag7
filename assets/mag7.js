@@ -140,9 +140,11 @@ async function loadVault() {
   const fh = hx(r[3]); S.bnbUsd = fh ? Number(big(fh, 1)) / Math.pow(10, S.feedDec || 8) : 0;
   S.paidShares = f18(big(hx(r[4]), 0));
   if (TOKEN && hx(r[5])) S.tokenSupply = f18(big(hx(r[5]), 0)) || 1e9;
+  const had = S.ok; S.bumped = [];
   S.assets.forEach((a, i) => {
     const pr = hx(r[base + i]); if (pr) a.price = f18(big(pr, 0));
-    const ci = cA.findIndex(x => x.toLowerCase() === a.addr); a.amt = ci >= 0 ? f18(cV[ci]) : 0;
+    const ci = cA.findIndex(x => x.toLowerCase() === a.addr), prev = a.amt; a.amt = ci >= 0 ? f18(cV[ci]) : 0;
+    if (had && a.amt > prev * 1.000001 + 1e-12) S.bumped.push(a.addr);
     const bi = bA.findIndex(x => x.toLowerCase() === a.addr); a.wait = bi >= 0 ? f18(bV[bi]) : 0;
     a.value = a.amt * a.price;
   });
@@ -225,7 +227,7 @@ function paintHero() {
 }
 function paintFeed() {
   const feed = $('#feed'), top = S.fills.slice(0, 2);
-  if (!top.length) { feed.innerHTML = `<div class="row empty"><span>${LIVE ? 'Waiting for the first keeper fill.' : 'The first fill lands minutes after launch.'}</span></div>`; return; }
+  if (!top.length) { feed.innerHTML = `<div class="row empty"><span>${LIVE ? 'No keeper fills in the last hour.' : 'The first fill lands minutes after launch.'}</span></div>`; return; }
   feed.innerHTML = top.map(f => `<div class="row"><span><span class="k">Filled</span> <b>${esc(f.tk)}</b> +${usdK(f.value)}<span class="hide-m"> · keeper</span></span><span class="t">${f.ts ? ago(f.ts) : 'recent'}</span></div>`).join('');
 }
 function paintTape() {
@@ -274,7 +276,7 @@ function paintTable() {
 function paintLog() {
   const log = $('#log');
   log.querySelectorAll('.lrow:not(.th), .lempty').forEach(e => e.remove());
-  if (!S.fills.length) { const e = document.createElement('div'); e.className = 'lempty'; e.textContent = LIVE ? 'Waiting for the first keeper fill.' : 'The first fill lands minutes after launch.'; log.appendChild(e); return; }
+  if (!S.fills.length) { const e = document.createElement('div'); e.className = 'lempty'; e.textContent = LIVE ? 'No keeper fills in the last hour. Public BNB Chain nodes only keep recent logs, so older fills live on BscScan.' : 'The first fill lands minutes after launch.'; log.appendChild(e); return; }
   S.fills.slice(0, 12).forEach(f => {
     const r = document.createElement('div'); r.className = 'lrow';
     r.innerHTML = `<span>${f.ts ? ago(f.ts) : 'recent'}</span><span><span class="k">Filled</span> <b>${esc(f.tk)}</b></span><span class="r">${amt(f.amt)}</span><span class="r hm">${usd(f.value)}</span><span class="r hm">${f.tx ? `<a href="https://bscscan.com/tx/${f.tx}" target="_blank" rel="noopener">${short(f.tx)}</a>` : '—'}</span>`;
@@ -400,8 +402,9 @@ if (DEMO) {
   setInterval(() => { S.waitBnb += 0.03 + Math.random() * 0.05; paintHero(); }, 1500);
 } else if (LIVE) {
   setAssets(PLAN); buildBars(); buildTable(); paint();
-  const tick = async () => { try { await loadVault(); paint(); } catch (e) { S.ok = false; paintTags(); paintTable(); } };
-  const fills = async () => { try { const fresh = await loadFills(); fresh.slice(0, 3).forEach((f, i) => setTimeout(() => drop(f.addr), i * 700)); paintFeed(); paintLog(); } catch (e) { /* next round */ } };
+  // a tube gets a gold drop whenever its holding grows between two reads
+  const tick = async () => { try { await loadVault(); paint(); (S.bumped || []).slice(0, 3).forEach((a, i) => setTimeout(() => drop(a), i * 700)); } catch (e) { S.ok = false; paintTags(); paintTable(); } };
+  const fills = async () => { try { await loadFills(); paintFeed(); paintLog(); } catch (e) { /* next round */ } };
   tick().then(fills);
   setInterval(tick, 15000);
   setInterval(fills, 30000);
