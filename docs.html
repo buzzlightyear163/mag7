@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · MAG7</title>
+<meta name="description" content="How MAG7 turns a 3% trading tax into a basket of tokenized Apple, Microsoft, Alphabet, NVIDIA, Tesla and QQQ.">
+<meta property="og:title" content="MAG7 docs">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#0B0A08">
+<link rel="icon" href="/fav.png">
+<link rel="stylesheet" href="/assets/mag7.css">
+</head>
+<body>
+<div class="rails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="MAG7 home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset=".45" stop-color="#F0B90B"/><stop offset="1" stop-color="#B98700"/></linearGradient></defs><g fill="url(#mg)"><rect x="1.4" y="3" width="2.8" height="24" rx="1.4"/><rect x="5.4" y="6.6" width="2.8" height="20.4" rx="1.4"/><rect x="9.4" y="10.4" width="2.8" height="16.6" rx="1.4"/><rect x="13.4" y="14" width="2.8" height="13" rx="1.4"/><rect x="17.4" y="10.4" width="2.8" height="16.6" rx="1.4"/><rect x="21.4" y="6.6" width="2.8" height="20.4" rx="1.4"/><rect x="25.4" y="3" width="2.8" height="24" rx="1.4"/></g></svg>
+    MAG7
+  </a>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="/#portfolio">Portfolio</a><a href="/#buys">Buys</a><a href="/#claim">Claim</a><a class="on" href="/docs">Docs</a>
+  </nav>
+  <div class="hright">
+    <span class="pill"><span class="dot"></span>BNB Chain · Flap</span>
+    <a class="btn btn-gold btn-sm" href="#" data-buy target="_blank" rel="noopener">Buy $MAG7</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="toc" id="toc">
+    <small>On this page</small>
+    <a href="#overview">Overview</a>
+    <a href="#tax">From tax to stocks</a>
+    <a href="#basket">The basket</a>
+    <a href="#qqq">Why QQQ</a>
+    <a href="#keepers">Keepers and prices</a>
+    <a href="#claim">Claim and unwrap</a>
+    <a href="#reads">What the site reads</a>
+    <a href="#addresses">Addresses</a>
+    <a href="#risks">Risks</a>
+    <a href="#faq">FAQ</a>
+  </aside>
+
+  <article class="prose">
+    <h1 id="overview">The meme that buys <span class="gt">the Magnificent&nbsp;7.</span></h1>
+    <p class="lead">MAG7 is a tax token on Flap, on BNB Chain. Every buy and sell pays a 3% tax. All of it goes to a Flap stocks vault, which turns it into tokenized Apple, Microsoft, Alphabet, NVIDIA, Tesla and QQQ. Holders claim the basket.</p>
+    <p>There is no staking and no team wallet in the middle. The tax goes straight into the vault, a Flap contract, and everything on the home page is read from that contract on BNB Chain.</p>
+
+    <h2 id="tax">From tax to stocks</h2>
+    <ol>
+      <li><b>Trade.</b> Every buy and sell of $MAG7 pays a 3% tax. Flap swaps it to BNB and sends 100% of it to the vault.</li>
+      <li><b>Budget.</b> The vault splits that BNB into a budget for each asset in the basket.</li>
+      <li><b>Fill.</b> Keepers sell the tokenized stock into the vault and are paid from that asset's budget. The stock goes into the basket.</li>
+      <li><b>Pay out.</b> Each fill mints basket shares and deposits them for holders straight away, in proportion to their $MAG7.</li>
+      <li><b>Claim.</b> Holders claim their basket shares and can unwrap them into the stocks.</li>
+    </ol>
+    <div class="note">The vault keeps running for as long as $MAG7 trades. If volume stops, the tax stops, and so do the buys.</div>
+
+    <h2 id="basket">The basket</h2>
+    <p>The basket token is <code>IB-MAG7</code>. Each share is a slice of everything the basket holds. The basket was chosen when $MAG7 launched, and Flap locks it: <b>the assets can't be changed afterwards</b>, by anyone.</p>
+    <table>
+      <thead><tr><th>Asset</th><th>Token</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>Apple</b></td><td><code>AAPLB</code></td><td>Held directly</td></tr>
+        <tr><td><b>Microsoft</b></td><td><code>MSFTB</code></td><td>Held directly</td></tr>
+        <tr><td><b>Alphabet</b></td><td><code>GOOGLB</code></td><td>Held directly</td></tr>
+        <tr><td><b>NVIDIA</b></td><td><code>NVDAB</code></td><td>Held directly</td></tr>
+        <tr><td><b>Tesla</b></td><td><code>TSLAB</code></td><td>Held directly</td></tr>
+        <tr><td><b>Invesco QQQ</b></td><td><code>QQQB</code></td><td>Holds Amazon and Meta, and the other five</td></tr>
+      </tbody>
+    </table>
+    <p>All six are <b>bStocks</b>: tokenized securities issued by BTech Holdings, a Binance group company, and backed 1:1 by shares held by a custodian. They are BEP-20 tokens on BNB Chain.</p>
+
+    <h2 id="qqq">Why QQQ</h2>
+    <p>Flap's stocks vault on BNB Chain can choose from 19 tokenized assets. Apple, Microsoft, Alphabet, NVIDIA and Tesla are on that list. <b>Amazon and Meta are not.</b></p>
+    <p>Invesco QQQ tracks the Nasdaq-100, and all seven of the Magnificent 7 are in it. So MAG7 holds the five directly and QQQ for the other two. Since the basket is locked at launch, this was the only way to get all seven in from day one.</p>
+
+    <h2 id="keepers">Keepers and prices</h2>
+    <p>The vault doesn't swap on a DEX. Keepers sell the stock tokens into the vault and are paid in BNB from that asset's budget. Flap prices each fill with its own oracle, and the site uses the same oracle to value the basket.</p>
+    <p>Flap sets the keeper quote. Its factory default is 10,400 basis points of the oracle value, and the minimum is 10,000, so keepers earn a small premium on each fill. That premium is part of what makes the stocks show up around the clock.</p>
+    <p>The budget waiting for each asset is shown as <b>Waiting</b> in the portfolio. On busy Flap vaults it rarely stays up for long.</p>
+
+    <h2 id="claim">Claim and unwrap</h2>
+    <p>Use the <a href="/#claim">Claim</a> box on the home page. Connect a wallet, or paste any address to look it up.</p>
+    <ul>
+      <li><b>Claimable</b> is the basket shares the vault has set aside for that wallet.</li>
+      <li><b>Claim basket</b> sends them to your wallet as <code>IB-MAG7</code>.</li>
+      <li><b>Unwrap to stocks</b> burns basket shares and sends you your slice of each stock.</li>
+    </ul>
+    <p>Both buttons check the transaction with the contract before your wallet opens, so a claim that would fail never reaches your wallet. Flap may set a minimum balance to earn dividends; the Claim box shows exactly what a wallet can claim.</p>
+
+    <h2 id="reads">What the site reads</h2>
+    <p>Everything on the home page comes from public calls to BNB Chain. Nothing is typed in by hand.</p>
+<pre><b>vault</b>  supportedAssets()          the six assets
+       basketToken()              the IB-MAG7 basket
+       totalBNBReceived()         all tax received
+       assetBnbBudgets()          BNB waiting per asset
+       withdrawableDividends(a)   what a wallet can claim
+<b>basket</b> getBasketComposition()     amount of each stock held
+       assetValueUsd(asset, 1)    oracle price per token
+<b>logs</b>   Transfer(→ basket)         every keeper fill</pre>
+
+    <h2 id="addresses">Addresses</h2>
+    <table>
+      <tbody>
+        <tr><td><b>$MAG7</b></td><td><code data-addr="token">Set at launch</code></td></tr>
+        <tr><td><b>Stocks vault</b></td><td><code data-addr="vault">Set at launch</code></td></tr>
+        <tr><td><b>Flap stocks vault factory</b></td><td><code>0x5418f7e8fF90354DB0eCD48c8b710219244Eb3C5</code></td></tr>
+        <tr><td><b>AAPLB</b></td><td><code>0x431a3bee82e2ca41e49895cbece5bb0f76a89b7a</code></td></tr>
+        <tr><td><b>MSFTB</b></td><td><code>0x80106cb3ead06659a5ad19df39d9b4733863b9b0</code></td></tr>
+        <tr><td><b>GOOGLB</b></td><td><code>0x3f53de71c126bdabae20f9cd64848d317f6c3238</code></td></tr>
+        <tr><td><b>NVDAB</b></td><td><code>0x02fca66c1d1afb4e2a7884261eb00f63598a7436</code></td></tr>
+        <tr><td><b>TSLAB</b></td><td><code>0x5b1910eaad6450e50f816082aa078c41f10c292f</code></td></tr>
+        <tr><td><b>QQQB</b></td><td><code>0x205812cdbed920aff76c6580abd681a46d11efc7</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="risks">Risks</h2>
+    <ul>
+      <li><b>It's a memecoin.</b> $MAG7 can lose most or all of its value, whatever the basket holds.</li>
+      <li><b>Payouts follow volume.</b> No trading means no tax and no new stocks.</li>
+      <li><b>bStocks are not shares.</b> They give economic exposure to the stock, not ownership or voting rights, and they are not offered to US persons or people in other restricted jurisdictions.</li>
+      <li><b>Contract risk.</b> The vault, basket and oracle are Flap's contracts. MAG7 doesn't control them.</li>
+      <li><b>Keeper premium.</b> Keepers are paid a little above the oracle price, so the basket gets slightly less than the BNB spent.</li>
+    </ul>
+    <p>Nothing on this site is financial advice.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Do I need to stake?</h3>
+    <p>No. Hold $MAG7 and your share of the basket builds up on its own.</p>
+    <h3>Can the basket change later?</h3>
+    <p>No. Flap locks the asset list at launch.</p>
+    <h3>Where do the stock prices come from?</h3>
+    <p>From Flap's oracle, the same one the vault uses to price each fill.</p>
+    <h3>Does any of the tax go to the team?</h3>
+    <p>No. 100% of the 3% tax goes to the vault.</p>
+  </article>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="base" style="margin-top:0"><span>MAG7 · The meme that buys the Magnificent 7.</span><span>Built on BNB Chain · tax via Flap</span></div>
+    <p class="legal">MAG7 is a memecoin. The basket holds bStocks, tokenized securities issued by BTech Holdings, a Binance group company. They are not shares, and they are not offered to US persons or to people in other restricted jurisdictions. Payouts depend on trading volume and can be small. Nothing here is financial advice.</p>
+  </div>
+</footer>
+
+<script src="/assets/config.js"></script>
+<script>
+(() => {
+  const C = window.MAG7_CONFIG || {}, ok = a => /^0x[0-9a-fA-F]{40}$/.test(a || '');
+  document.querySelectorAll('[data-buy]').forEach(a => { a.href = ok(C.token) ? 'https://flap.sh/bnb/' + C.token : 'https://flap.sh/bnb/board'; });
+  document.querySelectorAll('[data-addr]').forEach(c => { const v = C[c.dataset.addr]; if (ok(v)) c.textContent = v; });
+  const nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+  mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  const links = [...document.querySelectorAll('#toc a')], heads = links.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-20% 0px -70% 0px' });
+  heads.forEach(h => h && io.observe(h));
+})();
+</script>
+</body>
+</html>

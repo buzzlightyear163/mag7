@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAG7 · The meme that buys the Magnificent 7.</title>
+<meta name="description" content="A Flap tax token on BNB Chain. Every trade pays a 3% tax and all of it buys tokenized Apple, Microsoft, Alphabet, NVIDIA, Tesla and QQQ for holders to claim.">
+<meta property="og:title" content="MAG7 · The meme that buys the Magnificent 7.">
+<meta property="og:description" content="3% tax on every trade, all of it to a stocks vault. Holders claim the basket.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0A08">
+<link rel="icon" href="/fav.png">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.1/files/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/mag7.css">
+</head>
+<body>
+<div class="rails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="glowbox" aria-hidden="true"><div class="glow"></div></div>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="MAG7 home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset=".45" stop-color="#F0B90B"/><stop offset="1" stop-color="#B98700"/></linearGradient></defs><g fill="url(#mg)"><rect x="1.4" y="3" width="2.8" height="24" rx="1.4"/><rect x="5.4" y="6.6" width="2.8" height="20.4" rx="1.4"/><rect x="9.4" y="10.4" width="2.8" height="16.6" rx="1.4"/><rect x="13.4" y="14" width="2.8" height="13" rx="1.4"/><rect x="17.4" y="10.4" width="2.8" height="16.6" rx="1.4"/><rect x="21.4" y="6.6" width="2.8" height="20.4" rx="1.4"/><rect x="25.4" y="3" width="2.8" height="24" rx="1.4"/></g></svg>
+    MAG7
+  </a>
+  <nav class="main" id="nav" aria-label="Main">
+    <a class="on" href="#portfolio">Portfolio</a><a href="#buys">Buys</a><a href="#claim">Claim</a><a href="/docs">Docs</a>
+  </nav>
+  <div class="hright">
+    <span class="pill"><span class="dot"></span>BNB Chain · Flap</span>
+    <a class="btn btn-gold btn-sm" href="#" data-buy target="_blank" rel="noopener">Buy $MAG7</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <section>
+      <div class="eyebrow"><span class="dot"></span>A stocks vault on BNB Chain</div>
+      <h1><span class="a">The meme that</span> <span class="b">buys</span> <span class="g"><span class="gt c">the</span> <span class="gt d">Magnificent&nbsp;7.</span></span></h1>
+      <p class="lede">Every $MAG7 trade pays a 3% tax in BNB, and all of it goes to the vault. The vault buys tokenized <b>Apple, Microsoft, Alphabet, NVIDIA and Tesla</b>, plus <b>QQQ</b> for Amazon and Meta, and holders claim the basket.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#" data-buy target="_blank" rel="noopener">Buy $MAG7</a>
+        <a class="btn btn-ghost" href="#portfolio">Open the portfolio</a>
+      </div>
+      <div class="facts">
+        <div><b>100%</b><span>of the tax buys stocks</span></div>
+        <div><b>6</b><span>assets, locked at launch</span></div>
+        <div><b>1</b><span>basket token to claim</span></div>
+      </div>
+    </section>
+
+    <section class="vault" aria-label="The vault">
+      <div class="vhead">
+        <div class="vtitle">The vault <a id="vaultLink" href="/docs#addresses">—</a></div>
+        <div class="tags" id="vTags"><span class="tag">Before launch</span></div>
+      </div>
+      <div class="vstats">
+        <div><small>In the basket</small><b id="sNav">$0</b></div>
+        <div><small>Per 1M $MAG7</small><b class="gold" id="sPer">$0.00</b></div>
+        <div><small>Waiting</small><b id="sWait">0.00<em>BNB</em></b></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="vnote"><b>*</b> QQQ holds all seven, Amazon and Meta included.</p>
+      <div class="feed" id="feed"><div class="row empty"><span>The first fill lands minutes after launch.</span></div></div>
+    </section>
+  </div>
+
+  <div class="tape" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <!-- HOW -->
+  <section class="s" id="how">
+    <div class="wrap">
+      <div class="kick">How it works</div>
+      <h2>Every trade buys a little <span class="gt">Wall Street.</span></h2>
+      <p class="sub">No staking and no wallet to trust. The tax goes straight into a Flap stocks vault, and the vault does the buying in the open, on BNB Chain.</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Trade</h3><p>Every buy and sell of $MAG7 pays a <b>3% tax</b>. Flap swaps it to BNB and sends all of it to the vault.</p></div>
+        <div class="step"><span class="n">02</span><h3>Budget</h3><p>The vault splits the BNB into a budget for each of the six assets. You can watch every budget fill up in the portfolio below.</p></div>
+        <div class="step"><span class="n">03</span><h3>Fill</h3><p>Keepers sell the tokenized stock into the vault at Flap's oracle price. The stock goes into the <code>IB-MAG7</code> basket.</p></div>
+        <div class="step"><span class="n">04</span><h3>Claim</h3><p>Basket shares go to holders in proportion to their $MAG7. Claim them here, then unwrap them into the stocks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="s" id="portfolio">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <div class="kick">The portfolio</div>
+          <h2>Five of the seven, <span class="gt">and the fund that holds all seven.</span></h2>
+        </div>
+        <div class="stamp" id="stamp"><span class="dot off"></span>Read from the vault at launch</div>
+      </div>
+      <div class="table" id="table" role="table" aria-label="Basket holdings">
+        <div class="trow th" role="row"><span>Asset</span><span class="r">Held</span><span class="r hm">Price</span><span class="r">Value</span><span class="r hm">Weight</span><span class="r hm">Waiting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY QQQ -->
+  <section class="s" id="qqq">
+    <div class="wrap qqq">
+      <div>
+        <div class="kick">Why QQQ</div>
+        <h2>Two of the seven aren't on Flap. <span class="gt">QQQ brings them in.</span></h2>
+        <p class="sub">Flap's stocks vault can pick from 19 tokenized assets on BNB Chain, and <b>Amazon and Meta aren't on the list</b>. The basket is locked at launch, so we didn't wait. MAG7 holds Apple, Microsoft, Alphabet, NVIDIA and Tesla directly, and <b>Invesco QQQ</b> for the rest. QQQ tracks the Nasdaq-100, and all seven are in it.</p>
+      </div>
+      <div class="seven" aria-label="The seven and how MAG7 holds them">
+        <div class="grid">
+          <div class="s7"><i></i><b>AAPL</b><small>direct</small></div>
+          <div class="s7"><i></i><b>MSFT</b><small>direct</small></div>
+          <div class="s7"><i></i><b>GOOGL</b><small>direct</small></div>
+          <div class="s7 via"><i></i><b>AMZN</b><small>via QQQ</small></div>
+          <div class="s7 via"><i></i><b>META</b><small>via QQQ</small></div>
+          <div class="s7"><i></i><b>NVDA</b><small>direct</small></div>
+          <div class="s7"><i></i><b>TSLA</b><small>direct</small></div>
+        </div>
+        <div class="bracket"><span>QQQ · all seven inside</span></div>
+        <div class="legend"><span><em></em>Held directly</span><span><em class="v"></em>Held through QQQ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUYS -->
+  <section class="s" id="buys">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <div class="kick">Buys</div>
+          <h2>Every fill, <span class="gt">on BscScan.</span></h2>
+        </div>
+        <p class="sub" style="margin-top:0;max-width:420px">Each row is a keeper selling a stock into the vault. Nothing here is typed in by hand; it's read from BNB Chain.</p>
+      </div>
+      <div class="log" id="log">
+        <div class="lrow th"><span>When</span><span>Asset</span><span class="r">Amount</span><span class="r hm">Value</span><span class="r hm">Tx</span></div>
+        <div class="lempty">The first fill lands minutes after launch.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLAIM -->
+  <section class="s" id="claim">
+    <div class="wrap claim">
+      <div>
+        <div class="kick">Claim</div>
+        <h2>Your slice of <span class="gt">the seven.</span></h2>
+        <div class="points">
+          <div><em>01</em><span>Connect your wallet or paste an address to see your <b>$MAG7</b>, your <b>claimable basket</b> and what it's worth.</span></div>
+          <div><em>02</em><span><b>Claim</b> sends the basket shares to your wallet. The vault is a Flap contract, so the site never holds anything.</span></div>
+          <div><em>03</em><span><b>Unwrap</b> turns basket shares into the tokenized stocks themselves. They're bStocks, Binance's tokenized securities.</span></div>
+        </div>
+      </div>
+      <div class="cbox">
+        <button class="btn btn-gold" id="connect" style="width:100%">Connect wallet</button>
+        <div class="cor">or check any address</div>
+        <form class="cform" id="cform">
+          <input id="caddr" placeholder="0x… BNB Chain address" autocomplete="off" spellcheck="false" aria-label="Wallet address">
+          <button class="btn btn-ghost" type="submit">Check</button>
+        </form>
+        <div class="cmsg" id="cmsg">Claims open at launch.</div>
+        <div class="cres" id="cres">
+          <div class="cgrid">
+            <div><small>$MAG7 held</small><b id="cHeld">0</b></div>
+            <div><small>Claimable</small><b class="gold" id="cClaim">$0</b></div>
+            <div><small>Basket in wallet</small><b id="cWallet">$0</b></div>
+          </div>
+          <div class="cparts" id="cparts"></div>
+          <div class="cact">
+            <button class="btn btn-gold" id="claimBtn" disabled>Claim basket</button>
+            <button class="btn btn-ghost" id="unwrapBtn" disabled>Unwrap to stocks</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="paper">
+    <div class="wrap">
+      <div class="kick">Measured now</div>
+      <h2>The vault, in four numbers.</h2>
+      <div class="figs">
+        <div><b id="fIn">0<em>BNB</em></b><span>tax received, all time</span></div>
+        <div><b id="fNav">$0</b><span>in the basket now</span></div>
+        <div><b id="fPaid">$0</b><span>paid out to holders, at today's prices</span></div>
+        <div><b id="fWait">0<em>BNB</em></b><span>waiting for a keeper</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close">
+    <div class="wrap">
+      <div class="mini" aria-hidden="true"><i style="height:100%"></i><i style="height:84%"></i><i style="height:68%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:84%"></i><i style="height:100%"></i></div>
+      <h2>Hold the meme. <span class="gt">Claim the seven.</span></h2>
+      <div class="ctas"><a class="btn btn-gold" href="#" data-buy target="_blank" rel="noopener">Buy $MAG7</a><a class="btn btn-ghost" href="/docs">Read the docs</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="ftop">
+      <div>
+        <span class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><g fill="url(#mg)"><rect x="1.4" y="3" width="2.8" height="24" rx="1.4"/><rect x="5.4" y="6.6" width="2.8" height="20.4" rx="1.4"/><rect x="9.4" y="10.4" width="2.8" height="16.6" rx="1.4"/><rect x="13.4" y="14" width="2.8" height="13" rx="1.4"/><rect x="17.4" y="10.4" width="2.8" height="16.6" rx="1.4"/><rect x="21.4" y="6.6" width="2.8" height="20.4" rx="1.4"/><rect x="25.4" y="3" width="2.8" height="24" rx="1.4"/></g></svg>MAG7</span>
+        <p class="line">The meme that buys the Magnificent 7.</p>
+      </div>
+      <nav aria-label="Footer"><a href="#portfolio">Portfolio</a><a href="#buys">Buys</a><a href="#claim">Claim</a><a href="/docs">Docs</a><a href="#" data-buy target="_blank" rel="noopener">Flap</a><a href="#" id="xLink" target="_blank" rel="noopener" hidden>X</a></nav>
+    </div>
+    <div class="base"><span>Built on BNB Chain · tax via Flap · stocks via a Flap stocks vault</span><span id="caLine">CA at launch</span></div>
+    <p class="legal">MAG7 is a memecoin. The basket holds bStocks, tokenized securities issued by BTech Holdings, a Binance group company. They are not shares, and they are not offered to US persons or to people in other restricted jurisdictions. Payouts depend on trading volume and can be small. Prices come from Flap's oracle. Nothing here is financial advice.</p>
+  </div>
+</footer>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/mag7.js"></script>
+</body>
+</html>
