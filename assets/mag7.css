@@ -1,8 +1,8 @@
 /* MAG7 · look "Bullion": warm black, BNB gold, serif headlines, glass tubes that fill with gold */
-@font-face{font-family:"Newsreader";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
-@font-face{font-family:"Schibsted";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.1/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"JBMono";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.1/files/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"JBMono";src:url(/fonts/jbmono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 
 :root{
   --bg:#0B0A08; --bg2:#100E0B; --panel:#15120D; --panel2:#1B1711; --panel3:#221D15;
