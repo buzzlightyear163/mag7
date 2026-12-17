@@ -1,5 +1,7 @@
 # MAG7
 
+Sajten: **https://buymag7.fun** (Porkbun-domän, kopplad till Vercel-projektet `mag7`; www skickas vidare till buymag7.fun).
+
 "The meme that buys the Magnificent 7." En tax-token på Flap (BNB Chain) vars skatt på 3 % går till 100 % till en Flap Stocks-vault. Vaulten köper tokeniserade Apple, Microsoft, Alphabet, NVIDIA, Tesla och QQQ (för Amazon och Meta), och holders claimar korgen.
 
 ## Delar
